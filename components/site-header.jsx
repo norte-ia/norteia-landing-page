@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef(null);
@@ -34,7 +36,7 @@ export function SiteHeader() {
       <div className="container nav-wrap">
         <a className="brand" href="#inicio" aria-label="Norte IA — início">
           <img
-            src="/assets/norte-ia-logo.png"
+            src={`${basePath}/assets/norte-ia-logo.png`}
             alt="Norte IA — Consultoria em IA e automação"
             width="250"
             height="92"
