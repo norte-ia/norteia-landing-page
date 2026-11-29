@@ -13,6 +13,23 @@ npm run dev
 
 Abra <http://localhost:3000>.
 
+## Docker
+
+```bash
+docker build -t norte-ia .
+docker run --rm -p 8080:80 norte-ia
+```
+
+Abra <http://localhost:8080>. O container serve a exportação estática pelo Nginx. Para configurar os canais do formulário, passe os valores durante o build:
+
+```bash
+docker build -t norte-ia \
+  --build-arg NEXT_PUBLIC_NORTE_IA_WHATSAPP=5511999999999 \
+  --build-arg NEXT_PUBLIC_NORTE_IA_EMAIL=contato@exemplo.com .
+```
+
+Esses valores são incorporados ao site gerado; para alterá-los, reconstrua a imagem.
+
 ## GitHub Pages
 
 O workflow `.github/workflows/deploy.yml` compila e publica o site no GitHub Pages a cada push na branch `main`. O site é exportado para `out/` com o prefixo de caminho necessário para o repositório `lfverri/norte-ia`.

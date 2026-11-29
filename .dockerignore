@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.git
+.github
+.agents
+.aws
+.codex
+.openai
+.env*
+!.env.example
