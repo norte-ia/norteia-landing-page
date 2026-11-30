@@ -16,7 +16,7 @@ export function ContactForm() {
     const senderEmail = String(formData.get("email") || "").trim();
     const challenge = String(formData.get("challenge") || "").trim();
     const message = [
-      "Olá, Norte IA! Quero conversar sobre uma oportunidade de automação.",
+      "Olá, Norte IA! Quero conversar sobre um agente de IA ou uma oportunidade de automação.",
       "",
       `Nome: ${name}`,
       company ? `Empresa: ${company}` : "",

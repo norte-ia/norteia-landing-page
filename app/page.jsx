@@ -1,315 +1,329 @@
 import { ContactForm } from "../components/contact-form";
+import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { basePath, site, siteAsset } from "../lib/site";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const applications = [
+  {
+    image: "agente-vendas-crm.webp",
+    alt: "Colagem com ficha de contato e cartões ligados em sequência.",
+    title: "Vendas e CRM",
+    description: "Organize pedidos de orçamento, registre oportunidades no CRM e prepare o retorno para o comercial revisar.",
+    steps: [
+      "Recebe um pedido de orçamento pelo formulário.",
+      "Consulta o histórico e registra a oportunidade no CRM.",
+      "Prepara uma minuta e avisa a pessoa responsável.",
+    ],
+  },
+  {
+    image: "agente-atendimento.webp",
+    alt: "Colagem de balões de conversa com uma mão direcionando uma mensagem.",
+    title: "Atendimento e suporte",
+    description: "Responda dúvidas com informações aprovadas e repasse casos que precisam de uma pessoa com o histórico da conversa.",
+    steps: [
+      "Identifica o assunto da mensagem.",
+      "Consulta as instruções de atendimento da empresa.",
+      "Responde ou passa o caso para a equipe com um resumo.",
+    ],
+  },
+  {
+    image: "agente-documentos.webp",
+    alt: "Colagem mostrando uma pilha de documentos ao lado de uma tabela.",
+    title: "Documentos e dados",
+    description: "Transforme informações de PDFs e anexos em dados prontos para conferir em uma planilha ou sistema.",
+    steps: [
+      "Recebe um PDF e extrai os campos necessários.",
+      "Compara os dados com os registros do sistema.",
+      "Prepara o cadastro e destaca campos que precisam de revisão.",
+    ],
+  },
+  {
+    image: "agente-aprovacoes.webp",
+    alt: "Colagem de uma mão carimbando uma etapa de aprovação.",
+    title: "Aprovações internas",
+    description: "Confira se uma solicitação está completa e encaminhe para quem decide, com os anexos e o contexto no mesmo lugar.",
+    steps: [
+      "Recebe uma solicitação de compra com o orçamento.",
+      "Confere os campos e identifica quem deve aprovar.",
+      "Encaminha a solicitação e registra a decisão da pessoa responsável.",
+    ],
+  },
+  {
+    image: "agente-relatorios.webp",
+    alt: "Colagem com um gráfico de barras azuis e uma linha laranja.",
+    title: "Relatórios e indicadores",
+    description: "Reúna dados de várias fontes, destaque mudanças e entregue um resumo periódico para a equipe validar.",
+    steps: [
+      "Consulta as fontes no horário combinado.",
+      "Compara os indicadores com o período anterior.",
+      "Prepara o resumo e sinaliza dados ausentes ou divergentes.",
+    ],
+  },
+  {
+    image: "agente-conhecimento.webp",
+    alt: "Colagem de uma lupa sobre fichas e um manual aberto.",
+    title: "Conhecimento interno",
+    description: "Ajude a equipe a encontrar políticas e manuais autorizados, com links para conferir a informação na fonte.",
+    steps: [
+      "Recebe uma pergunta no chat interno.",
+      "Busca a resposta nas fontes que a pessoa pode acessar.",
+      "Responde com links ou indica quem pode esclarecer a dúvida.",
+    ],
+  },
+];
+
+const conversation = [
+  {
+    name: "Ana",
+    role: "Equipe comercial",
+    initials: "A",
+    message: "Conseguimos retomar a proposta da Delta?",
+  },
+  {
+    name: "Agente comercial",
+    initials: "AC",
+    message: "Encontrei a proposta no CRM. Pedi ao agente de operações para conferir o prazo de entrega.",
+  },
+  {
+    name: "Agente de operações",
+    initials: "AO",
+    message: "Conferi o prazo no sistema. A minuta está pronta para você revisar antes de enviar.",
+  },
+];
+
+const method = [
+  {
+    title: "Mapeamos a rotina",
+    description: "Identificamos a tarefa, as ferramentas envolvidas e o resultado que você quer acompanhar.",
+  },
+  {
+    title: "Definimos acessos e regras",
+    description: "Combinamos quais dados o agente pode consultar, o que pode fazer e quando precisa pedir revisão.",
+  },
+  {
+    title: "Integramos e testamos",
+    description: "Conectamos as ferramentas e testamos o fluxo com exemplos da operação antes de entrar em uso.",
+  },
+  {
+    title: "Ajustamos com a equipe",
+    description: "Revisamos os resultados do piloto e tratamos as exceções antes de ampliar o escopo.",
+  },
+];
+
+const questions = [
+  {
+    question: "Qual é a diferença entre um agente de IA e um chatbot?",
+    answer: "Um chatbot conversa com o usuário. Um agente de IA também pode consultar fontes e executar etapas do fluxo, como classificar um pedido ou preparar uma atualização no CRM. O que ele faz depende das ferramentas e permissões configuradas.",
+  },
+  {
+    question: "Agentes de IA podem conversar entre si?",
+    answer: "Sim. Um agente pode compartilhar contexto ou pedir uma informação a outro dentro do fluxo. Por exemplo, o agente comercial consulta o agente de operações sobre um prazo e apresenta a resposta para a equipe validar.",
+  },
+  {
+    question: "Quais sistemas podem ser integrados aos agentes?",
+    answer: "Agentes podem se conectar a CRMs, planilhas, e-mail, formulários e bases de conhecimento. A viabilidade de cada integração depende dos acessos, das APIs disponíveis e das regras da empresa.",
+  },
+  {
+    question: "Como controlar o que um agente de IA pode fazer?",
+    answer: "O projeto define quais dados o agente acessa, quais ações pode executar e quando pede aprovação. Ações como enviar propostas ou alterar registros podem passar por revisão humana.",
+  },
+  {
+    question: "Quanto custa criar um agente de IA personalizado?",
+    answer: "O preço depende do processo, das integrações e do volume de uso. O primeiro passo é mapear uma rotina concreta e estimar o escopo de um piloto.",
+  },
+];
+
+const organizationId = `${site.url}#organizacao`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: site.name,
+      url: site.url,
+      logo: siteAsset("norte-ia-logo.webp"),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}#site`,
+      name: site.name,
+      url: site.url,
+      inLanguage: "pt-BR",
+      publisher: { "@id": organizationId },
+    },
+    {
+      "@type": "Service",
+      "@id": `${site.url}#agentes`,
+      name: "Agentes de IA personalizados para empresas",
+      serviceType: "Desenvolvimento de agentes de IA e automação de processos",
+      description: site.description,
+      url: site.url,
+      provider: { "@id": organizationId },
+    },
+  ],
+};
 
 export default function HomePage() {
-  const currentYear = new Date().getFullYear();
-
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
       <a className="skip-link" href="#conteudo">Ir para o conteúdo</a>
       <SiteHeader />
       <main id="conteudo">
-        <section className="hero" id="inicio">
-          <div className="hero-grid-bg" aria-hidden="true"></div>
-          <div className="hero-glow hero-glow-one" aria-hidden="true"></div>
-          <div className="hero-glow hero-glow-two" aria-hidden="true"></div>
-
+        <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="container hero-layout">
             <div className="hero-copy">
-              <p className="eyebrow eyebrow-light"><span className="eyebrow-dot"></span> CONSULTORIA EM IA E AUTOMAÇÃO</p>
-              <h1>Dê direção à IA do <span>seu negócio.</span></h1>
+              <p className="eyebrow">Automação para equipes</p>
+              <h1 id="hero-title">Agentes de IA <span>personalizados</span> para empresas.</h1>
               <p className="hero-description">
-                A Norte IA transforma tarefas repetitivas em fluxos inteligentes com automação,
-                chatbots e agentes criados para a realidade da sua operação.
+                A Norte IA desenvolve agentes sob medida para consultar informações, conectar
+                sistemas e cuidar das etapas repetitivas do trabalho junto com a sua equipe.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#contato">Mapear uma oportunidade</a>
-                <a className="text-link text-link-light" href="#solucoes">Conheça as soluções</a>
-              </div>
-              <div className="hero-proof" aria-label="Especialidades da Norte IA">
-                <span>Automação</span>
-                <i aria-hidden="true"></i>
-                <span>Chatbots</span>
-                <i aria-hidden="true"></i>
-                <span>Agentes com escopo definido</span>
+                <a className="button" href="#contato">Planejar meu primeiro agente <span aria-hidden="true">↗</span></a>
+                <a className="text-link" href="#agentes">Ver como funciona <span aria-hidden="true">↓</span></a>
               </div>
             </div>
-
-            <figure className="flow-card">
-              <div className="flow-card-top">
-                <span className="flow-label"><span className="flow-label-mark"></span> UM FLUXO EM AÇÃO</span>
-              </div>
-
-              <div className="flow-message">
-                <div className="message-avatar" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.3A7.5 7.5 0 1 1 20 11.5Z" />
-                    <path d="M8.5 11.5h7M8.5 14.5h4" />
-                  </svg>
-                </div>
-                <div>
-                  <span className="message-caption">NOVA MENSAGEM</span>
-                  <p>“Quero saber os horários disponíveis.”</p>
-                </div>
-              </div>
-
-              <div className="flow-connector" aria-hidden="true"><span></span></div>
-
-              <div className="flow-engine">
-                <div className="engine-mark" aria-hidden="true">
-                  <span className="engine-n">N</span>
-                  <span className="engine-needle"></span>
-                  <span className="engine-ring"></span>
-                </div>
-                <div className="engine-copy">
-                  <span className="message-caption">NORTE IA</span>
-                  <strong>Entende o contexto</strong>
-                  <span>Segue as regras definidas com a equipe</span>
-                </div>
-                <span className="engine-pulse" aria-hidden="true"></span>
-              </div>
-
-              <div className="flow-connector flow-connector-split" aria-hidden="true"><span></span></div>
-
-              <div className="flow-results">
-                <div className="flow-result">
-                  <span className="result-icon result-icon-blue" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" /></svg>
-                  </span>
-                  <span><strong>Responde</strong><small>com informação aprovada</small></span>
-                </div>
-                <div className="flow-result">
-                  <span className="result-icon result-icon-violet" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z" /><path d="m9 14 2 2 4-4" /></svg>
-                  </span>
-                  <span><strong>Encaminha</strong><small>para o próximo passo</small></span>
-                </div>
-              </div>
-
-              <figcaption>Um exemplo de como um atendimento pode seguir com mais clareza e menos etapas manuais.</figcaption>
+            <figure className="hero-figure">
+              <img
+                className="hero-art"
+                src={`${basePath}/assets/fluxo-de-agentes.webp`}
+                srcSet={`${basePath}/assets/fluxo-de-agentes-mobile.webp 768w, ${basePath}/assets/fluxo-de-agentes.webp 1240w`}
+                sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1296px) 48vw, 595px"
+                alt="Colagem de mãos conectando cartões e aprovando uma etapa de um fluxo de trabalho."
+                width="1240"
+                height="827"
+                fetchPriority="high"
+              />
             </figure>
           </div>
-
-          <div className="hero-bottom-line" aria-hidden="true"></div>
         </section>
 
-        <section className="intro-band" aria-label="Posicionamento da Norte IA">
-          <div className="container intro-band-inner">
-            <span className="intro-symbol" aria-hidden="true">N</span>
-            <p><strong>Seu time de IA,</strong> da estratégia à operação.</p>
-            <span className="intro-band-note">Tecnologia com contexto. Pessoas no controle.</span>
-          </div>
-        </section>
-
-        <section className="section solutions-section" id="solucoes">
+        <section className="section agents-section" id="agentes" aria-labelledby="agents-title">
           <div className="container">
             <div className="section-heading section-heading-split">
-              <div>
-                <p className="eyebrow"><span className="eyebrow-dot"></span> O QUE PODEMOS CONSTRUIR</p>
-                <h2>IA aplicada a processos que <span>movem</span> o negócio.</h2>
-              </div>
+              <h2 id="agents-title">O que é um agente de IA personalizado?</h2>
               <p className="section-lead">
-                Cada empresa tem rotinas próprias. A solução começa entendendo o processo,
-                as pessoas envolvidas e o resultado que precisa melhorar.
+                É um assistente configurado para uma rotina da empresa. Ele entende pedidos,
+                consulta dados autorizados e executa etapas com regras e permissões definidas pela equipe.
               </p>
             </div>
-
-            <div className="solution-list">
-              <article className="solution-row">
-                <div className="solution-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" fill="none"><path d="M26 15.5a10 10 0 0 1-10 10H8l2.3-4.3A10 10 0 1 1 26 15.5Z" /><path d="M12 14h8M12 18h5" /></svg>
-                </div>
-                <div className="solution-title"><span className="solution-index">01</span><h3>Atendimento inteligente</h3></div>
-                <p>Responda dúvidas frequentes, organize solicitações e encaminhe cada conversa para a pessoa certa.</p>
-                <span className="solution-detail">Chatbots · triagem · atendimento</span>
-              </article>
-
-              <article className="solution-row">
-                <div className="solution-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" fill="none"><path d="M7 9h8v8H7zM17 17h8v8h-8z" /><path d="M15 13h4a2 2 0 0 1 2 2v2M11 17v4a2 2 0 0 0 2 2h4" /><path d="m12 12 2 2 4-4" /></svg>
-                </div>
-                <div className="solution-title"><span className="solution-index">02</span><h3>Automação de processos</h3></div>
-                <p>Conecte etapas repetitivas entre ferramentas e reduza o trabalho manual na rotina da equipe.</p>
-                <span className="solution-detail">Fluxos · integrações · rotinas</span>
-              </article>
-
-              <article className="solution-row">
-                <div className="solution-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" fill="none"><path d="M16 4v5M16 23v5M4 16h5M23 16h5M7.5 7.5l3.5 3.5M21 21l3.5 3.5M24.5 7.5 21 11M11 21l-3.5 3.5" /><circle cx="16" cy="16" r="6" /><circle cx="16" cy="16" r="2" /></svg>
-                </div>
-                <div className="solution-title"><span className="solution-index">03</span><h3>Agentes com escopo definido</h3></div>
-                <p>Crie agentes para executar tarefas permitidas, consultar fontes aprovadas e pedir ajuda quando necessário.</p>
-                <span className="solution-detail">Agentes · regras · supervisão</span>
-              </article>
-
-              <article className="solution-row">
-                <div className="solution-icon" aria-hidden="true">
-                  <svg viewBox="0 0 32 32" fill="none"><circle cx="8" cy="16" r="3" /><circle cx="24" cy="8" r="3" /><circle cx="24" cy="24" r="3" /><path d="m11 15 10-6M11 17l10 6" /></svg>
-                </div>
-                <div className="solution-title"><span className="solution-index">04</span><h3>Integração entre sistemas</h3></div>
-                <p>Faça informações circularem entre canais e sistemas para dar continuidade ao processo de ponta a ponta.</p>
-                <span className="solution-detail">APIs · dados · ferramentas</span>
-              </article>
+            <div className="collaboration">
+              <figure className="collaboration-picture">
+                <img
+                  src={`${basePath}/assets/agentes-em-conversa.webp`}
+                  alt="Colagem de dois agentes trocando mensagens e uma mão marcando uma delas como aprovada."
+                  width="920"
+                  height="690"
+                  loading="lazy"
+                />
+              </figure>
+              <section className="conversation" aria-labelledby="conversation-title">
+                <header className="conversation-heading">
+                  <h3 id="conversation-title">Exemplo de conversa entre pessoas e agentes</h3>
+                </header>
+                <ol className="conversation-messages">
+                  {conversation.map(({ name, role, initials, message }) => (
+                    <li className="conversation-message" key={name}>
+                      <span className="chat-avatar" aria-hidden="true">{initials}</span>
+                      <div>
+                        <p className="chat-speaker"><strong>{name}</strong>{role && <span> · {role}</span>}</p>
+                        <p>{message}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
             </div>
           </div>
         </section>
 
-        <section className="section applications-section" id="aplicacoes">
+        <section className="section applications-section" id="aplicacoes" aria-labelledby="applications-title">
           <div className="container">
-            <div className="section-heading section-heading-centered">
-              <p className="eyebrow"><span className="eyebrow-dot"></span> EXEMPLOS DE APLICAÇÃO</p>
-              <h2>Começamos pelo desafio.<br /><span>Depois escolhemos a tecnologia.</span></h2>
+            <div className="section-heading section-heading-split">
+              <h2 id="applications-title">O que dá para automatizar com agentes de IA?</h2>
               <p className="section-lead">
-                Estes são exemplos de fluxos que podem ser desenhados junto com cada negócio.
-                O escopo final depende dos sistemas, das regras e das necessidades da equipe.
+                Agentes de IA podem classificar mensagens, preencher cadastros, preparar relatórios
+                e encaminhar decisões. Veja seis exemplos de como isso funciona no dia a dia.
               </p>
             </div>
-
-            <div className="application-grid">
-              <article className="application-card application-card-clinic">
-                <div className="application-topline">
-                  <span className="application-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none"><path d="M16 6v20M6 16h20" /><circle cx="16" cy="16" r="12" /></svg>
-                  </span>
-                  <span className="application-type">ATENDIMENTO E AGENDA</span>
-                </div>
-                <h3>Clínicas de estética</h3>
-                <p>Ajude a equipe a organizar o primeiro contato e o caminho até o agendamento.</p>
-                <ul>
-                  <li>Responder dúvidas administrativas com informações aprovadas</li>
-                  <li>Direcionar pedidos de horário para a agenda ou recepção</li>
-                  <li>Automatizar confirmações e lembretes definidos pela clínica</li>
-                </ul>
-                <span className="application-footer">A equipe assume dúvidas clínicas e situações fora do fluxo.</span>
-              </article>
-
-              <article className="application-card application-card-legal">
-                <div className="application-topline">
-                  <span className="application-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none"><path d="M16 5v22M8 10h16M10 10l-5 9h10l-5-9ZM22 10l-5 9h10l-5-9ZM10 27h12" /></svg>
-                  </span>
-                  <span className="application-type">ORGANIZAÇÃO E TRIAGEM</span>
-                </div>
-                <h3>Escritórios jurídicos</h3>
-                <p>Reduza tarefas administrativas e facilite o acesso a informações internas.</p>
-                <ul>
-                  <li>Organizar informações iniciais e encaminhar contatos</li>
-                  <li>Classificar documentos e localizar dados importantes</li>
-                  <li>Pesquisar modelos e materiais internos aprovados</li>
-                </ul>
-                <span className="application-footer">Análises e comunicações jurídicas permanecem sob revisão do advogado.</span>
-              </article>
-
-              <article className="application-card application-card-operations">
-                <div className="application-topline">
-                  <span className="application-symbol" aria-hidden="true">
-                    <svg viewBox="0 0 32 32" fill="none"><path d="M6 8h20v16H6zM10 13h12M10 17h7M10 21h9" /><path d="M11 5v3M21 5v3" /></svg>
-                  </span>
-                  <span className="application-type">ROTINAS INTERNAS</span>
-                </div>
-                <h3>Equipes administrativas e comerciais</h3>
-                <p>Automatize tarefas recorrentes que dependem de copiar, conferir ou encaminhar informações.</p>
-                <ul>
-                  <li>Resumir solicitações e gerar registros organizados</li>
-                  <li>Acionar etapas seguintes conforme regras do processo</li>
-                  <li>Preparar respostas e relatórios para validação da equipe</li>
-                </ul>
-                <span className="application-footer">Cada automação é adaptada ao fluxo e às ferramentas existentes.</span>
-              </article>
+            <div className="application-grid" id="solucoes">
+              {applications.map(({ image, alt, title, description, steps }) => (
+                <article className="application-card" key={title}>
+                  <img
+                    className="application-image"
+                    src={`${basePath}/assets/${image}`}
+                    alt={alt}
+                    width="570"
+                    height="380"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="application-copy">
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                    <details className="application-details" name="fluxos-de-automacao">
+                      <summary>
+                        <span>Ver fluxo <span className="sr-only">de {title.toLowerCase()}</span></span>
+                        <span className="application-expand" aria-hidden="true"></span>
+                      </summary>
+                      <ol className="flow-steps">
+                        {steps.map(step => <li key={step}>{step}</li>)}
+                      </ol>
+                    </details>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="method-section" id="metodo">
-          <div className="container method-layout">
-            <div className="method-intro">
-              <p className="eyebrow eyebrow-light"><span className="eyebrow-dot"></span> COMO TRABALHAMOS</p>
-              <h2>Um caminho claro, do processo à <span>solução.</span></h2>
-              <p>
-                Antes de automatizar, entendemos o que acontece hoje. Assim, a tecnologia entra
-                com uma função definida e as pessoas sabem quando revisar ou assumir.
-              </p>
-              <a className="text-link text-link-light" href="#contato">Converse com a Norte IA</a>
-            </div>
-
-            <div className="method-steps">
-              <article className="method-step">
-                <span className="step-number">01</span>
-                <div><h3>Entender</h3><p>Mapeamos a rotina, as exceções e o ponto que mais consome tempo.</p></div>
-                <span className="step-line" aria-hidden="true"></span>
-              </article>
-              <article className="method-step">
-                <span className="step-number">02</span>
-                <div><h3>Definir o escopo</h3><p>Combinamos o que a solução pode fazer, quais dados usa e quando chama uma pessoa.</p></div>
-                <span className="step-line" aria-hidden="true"></span>
-              </article>
-              <article className="method-step">
-                <span className="step-number">03</span>
-                <div><h3>Construir e integrar</h3><p>Desenvolvemos o fluxo e conectamos as ferramentas necessárias para o processo.</p></div>
-                <span className="step-line" aria-hidden="true"></span>
-              </article>
-              <article className="method-step">
-                <span className="step-number">04</span>
-                <div><h3>Acompanhar</h3><p>Observamos o uso, ajustamos as regras e evoluímos a solução com a equipe.</p></div>
-              </article>
-            </div>
+        <section className="section method-section" id="metodo" aria-labelledby="method-title">
+          <div className="container">
+            <h2 id="method-title">Como criamos seu agente de IA</h2>
+            <ol className="method-steps">
+              {method.map(({ title, description }, index) => (
+                <li className="method-step" key={title}>
+                  <span className="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
-        <section className="principles-section">
-          <div className="container principles-layout">
-            <div>
-              <p className="eyebrow"><span className="eyebrow-dot"></span> IA COM DIREÇÃO</p>
-              <h2>Automatizar com clareza também é saber <span>quando parar.</span></h2>
-            </div>
-            <div className="principles-copy">
-              <p>
-                Uma boa solução conhece seus limites. Por isso, cada fluxo é pensado com regras,
-                fontes de informação e caminhos de revisão definidos desde o início.
-              </p>
-              <div className="principle-points">
-                <span><i aria-hidden="true"></i> Escopo e permissões explícitos</span>
-                <span><i aria-hidden="true"></i> Revisão humana nos pontos críticos</span>
-                <span><i aria-hidden="true"></i> Integrações adequadas ao processo</span>
-              </div>
-            </div>
+        <section className="section faq-section" id="perguntas" aria-labelledby="faq-title">
+          <div className="container faq-layout">
+            <h2 id="faq-title">Perguntas sobre agentes de IA</h2>
+            <dl className="faq-list">
+              {questions.map(({ question, answer }) => (
+                <div className="faq-item" key={question}>
+                  <dt>{question}</dt>
+                  <dd>{answer}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        <section className="contact-section" id="contato">
+        <section className="section contact-section" id="contato" aria-labelledby="contact-title">
           <div className="container contact-layout">
             <div className="contact-copy">
-              <p className="eyebrow eyebrow-light"><span className="eyebrow-dot"></span> PRÓXIMO PASSO</p>
-              <h2>Qual processo da sua empresa merece <span>um novo caminho?</span></h2>
-              <p>
-                Conte um pouco sobre a rotina que você gostaria de melhorar. A conversa começa
-                entendendo o desafio — sem precisar chegar com a solução pronta.
-              </p>
-              <div className="contact-aside">
-                <span className="contact-aside-mark" aria-hidden="true">N</span>
-                <span>Seu time de IA, da estratégia à operação.</span>
-              </div>
+              <h2 id="contact-title">Qual rotina seu primeiro agente pode assumir?</h2>
+              <p>Conte qual tarefa toma tempo da equipe e quais ferramentas vocês usam. A partir disso, podemos desenhar um fluxo para testar.</p>
             </div>
-
             <ContactForm />
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="container footer-main">
-          <a className="footer-brand" href="#inicio" aria-label="Voltar ao início">
-            <img src={`${basePath}/assets/norte-ia-logo.png`} alt="Norte IA" width="210" height="77" />
-          </a>
-          <p>Inteligência artificial e automação com direção.</p>
-          <a className="footer-top-link" href="#inicio">Voltar ao início</a>
-        </div>
-        <div className="container footer-bottom">
-          <span>© <span>{currentYear}</span> Norte IA</span>
-          <span>Consultoria em IA e automação</span>
-        </div>
-      </footer>
+
+      <SiteFooter />
     </>
   );
 }

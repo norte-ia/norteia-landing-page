@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-export function SiteHeader() {
+export function SiteHeader({ isAboutPage = false }) {
+  const home = isAboutPage ? `${basePath}/` : "";
   const [isOpen, setIsOpen] = useState(false);
   const headerRef = useRef(null);
 
@@ -34,10 +35,10 @@ export function SiteHeader() {
   return (
     <header className="site-header" ref={headerRef}>
       <div className="container nav-wrap">
-        <a className="brand" href="#inicio" aria-label="Norte IA — início">
+        <a className="brand" href={`${home}#inicio`} aria-label="Norte IA — início">
           <img
-            src={`${basePath}/assets/norte-ia-logo.png`}
-            alt="Norte IA — Consultoria em IA e automação"
+            src={`${basePath}/assets/norte-ia-logo.webp`}
+            alt="Norte IA"
             width="250"
             height="92"
           />
@@ -59,11 +60,18 @@ export function SiteHeader() {
           id="navigation"
           aria-label="Navegação principal"
         >
-          <a href="#solucoes" onClick={closeNavigation}>Soluções</a>
-          <a href="#aplicacoes" onClick={closeNavigation}>Aplicações</a>
-          <a href="#metodo" onClick={closeNavigation}>Como trabalhamos</a>
-          <a className="button button-small button-dark" href="#contato" onClick={closeNavigation}>
-            Vamos conversar
+          <a href={`${home}#agentes`} onClick={closeNavigation}>Agentes</a>
+          <a href={`${home}#aplicacoes`} onClick={closeNavigation}>Aplicações</a>
+          <a href={`${home}#perguntas`} onClick={closeNavigation}>Perguntas</a>
+          <a
+            href={`${basePath}/quem-somos/`}
+            aria-current={isAboutPage ? "page" : undefined}
+            onClick={closeNavigation}
+          >
+            Quem somos nós
+          </a>
+          <a className="button button-small" href={`${home}#contato`} onClick={closeNavigation}>
+            Fale com a gente <span aria-hidden="true">↗</span>
           </a>
         </nav>
       </div>

@@ -1,6 +1,6 @@
 # Norte IA — Next.js
 
-Landing page institucional da Norte IA migrada para Next.js com App Router. O layout responsivo original foi mantido, e a navegação móvel e o formulário usam componentes React.
+Landing page institucional da Norte IA sobre agentes de IA personalizados e automação de processos, feita com Next.js e exportada como site estático.
 
 ## Desenvolvimento local
 
@@ -32,10 +32,16 @@ Esses valores são incorporados ao site gerado; para alterá-los, reconstrua a i
 
 ## GitHub Pages
 
-O workflow `.github/workflows/deploy.yml` compila e publica o site no GitHub Pages a cada push na branch `main`. O site é exportado para `out/` com o prefixo de caminho necessário para o repositório `lfverri/norte-ia`.
+O workflow `.github/workflows/deploy.yml` compila e publica o site no GitHub Pages a cada push na branch `main`. O site é exportado para `out/` com o prefixo calculado a partir do repositório que publica a página.
 
-No GitHub, abra **Settings → Pages** e selecione **GitHub Actions** em **Build and deployment → Source**. Depois de enviar os arquivos atualizados para `main`, acompanhe a publicação na aba **Actions**. A URL do projeto será <https://lfverri.github.io/norte-ia/>.
+No GitHub, abra **Settings → Pages** e selecione **GitHub Actions** em **Build and deployment → Source**. Depois de enviar os arquivos atualizados para `main`, acompanhe a publicação na aba **Actions**.
 
 Opcionalmente, crie as variáveis de repositório `NORTE_IA_WHATSAPP` e `NORTE_IA_EMAIL` em **Settings → Secrets and variables → Actions → Variables**. Elas serão usadas pelo formulário no build; o WhatsApp deve conter apenas dígitos no formato código do país + DDD + número. Sem esses valores, o formulário informa que falta conectar o canal oficial.
 
 O site usa exportação estática; o formulário prepara um link para WhatsApp ou e-mail e não envia os dados para um backend.
+
+## Endereço público e indexação
+
+O build usa `https://norteia.solutions/` como URL canônica e fonte dos endereços usados no sitemap, no compartilhamento e nos dados estruturados. Se o endereço oficial mudar, defina `NORTE_IA_SITE_URL` antes do build. No GitHub Actions, use uma variável de repositório com esse nome. Inclua o subdiretório se ele fizer parte do endereço público.
+
+O sitemap é gerado em `out/sitemap.xml`. O `robots.txt` deve estar disponível na raiz do domínio público.

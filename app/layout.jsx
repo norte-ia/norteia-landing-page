@@ -1,13 +1,10 @@
+import { pageMetadata, site } from "../lib/site";
 import "./globals.css";
 
-export const metadata = {
-  title: "Norte IA | Consultoria em IA e Automação",
-  description:
-    "A Norte IA transforma processos de negócio com inteligência artificial, automação, chatbots e agentes com escopo definido.",
-};
+export const metadata = pageMetadata(site);
 
 export const viewport = {
-  themeColor: "#07152b",
+  themeColor: "#f6f1e7",
 };
 
 export default function RootLayout({ children }) {
