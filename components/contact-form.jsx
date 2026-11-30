@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackAnalyticsEvent } from "./google-analytics";
 
 const whatsapp = process.env.NEXT_PUBLIC_NORTE_IA_WHATSAPP || "";
 const email = process.env.NEXT_PUBLIC_NORTE_IA_EMAIL || "";
@@ -25,13 +26,19 @@ export function ContactForm() {
     ].filter(Boolean).join("\n");
 
     if (whatsapp) {
-      window.location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+      const destination = `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;
+      trackAnalyticsEvent("generate_lead", { method: "whatsapp" }, () => {
+        window.location.href = destination;
+      });
       return;
     }
 
     if (email) {
       const subject = encodeURIComponent("Conversa sobre automação e IA");
-      window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+      const destination = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(message)}`;
+      trackAnalyticsEvent("generate_lead", { method: "email" }, () => {
+        window.location.href = destination;
+      });
       return;
     }
 

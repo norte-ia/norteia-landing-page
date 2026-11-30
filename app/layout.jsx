@@ -1,4 +1,5 @@
 import { pageMetadata, site } from "../lib/site";
+import { GoogleAnalytics } from "../components/google-analytics";
 import "./globals.css";
 
 export const metadata = pageMetadata(site);
@@ -10,7 +11,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        {children}
+        <GoogleAnalytics />
+      </body>
     </html>
   );
 }
