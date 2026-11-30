@@ -40,7 +40,6 @@ export default function HomePage() {
             <figure className="flow-card">
               <div className="flow-card-top">
                 <span className="flow-label"><span className="flow-label-mark"></span> UM FLUXO EM AÇÃO</span>
-                <span className="flow-status"><span></span> Exemplo ilustrativo</span>
               </div>
 
               <div className="flow-message">
@@ -220,7 +219,6 @@ export default function HomePage() {
                 <span className="application-footer">Cada automação é adaptada ao fluxo e às ferramentas existentes.</span>
               </article>
             </div>
-            <p className="examples-note"><span aria-hidden="true">i</span> Exemplos ilustrativos — não representam projetos ou clientes já atendidos.</p>
           </div>
         </section>
 

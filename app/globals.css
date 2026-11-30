@@ -378,8 +378,7 @@ h1, h2, h3, p, figure { margin-top: 0; }
   border-bottom: 1px solid #e7edf5;
 }
 
-.flow-label,
-.flow-status {
+.flow-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -405,21 +404,6 @@ h1, h2, h3, p, figure { margin-top: 0; }
   content: "";
   background: currentColor;
   clip-path: polygon(50% 0, 100% 100%, 50% 75%, 0 100%);
-}
-
-.flow-status {
-  color: #79879a;
-  font-size: 9px;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.flow-status span {
-  width: 6px;
-  height: 6px;
-  background: #56bb8c;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px rgba(86, 187, 140, 0.14);
 }
 
 .flow-message {
@@ -807,8 +791,6 @@ h1, h2, h3, p, figure { margin-top: 0; }
   line-height: 1.5;
 }
 
-.examples-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 23px 0 0; color: #77859a; font-size: 12px; }
-.examples-note > span { width: 16px; height: 16px; display: inline-grid; place-items: center; color: #4166a1; border: 1px solid #b8c7da; border-radius: 50%; font-size: 10px; font-weight: 700; }
 
 .method-section {
   position: relative;
@@ -1026,8 +1008,6 @@ h1, h2, h3, p, figure { margin-top: 0; }
   .application-card > p { max-width: 520px; }
   .application-card ul { margin-bottom: 19px; }
   .application-footer { margin-top: 0; }
-  .examples-note { align-items: flex-start; justify-content: flex-start; font-size: 11px; }
-  .examples-note > span { flex: 0 0 16px; }
   .method-section { padding: 80px 0; }
   .method-layout { grid-template-columns: 1fr; gap: 43px; }
   .method-intro { max-width: 570px; }
@@ -1056,7 +1036,6 @@ h1, h2, h3, p, figure { margin-top: 0; }
   .hero-proof { gap: 8px; margin-top: 29px; font-size: 10px; }
   .flow-card { padding: 15px; border-radius: 16px; }
   .flow-card-top { align-items: flex-start; flex-direction: column; gap: 6px; }
-  .flow-status { align-self: flex-end; margin-top: -24px; }
   .flow-message { padding: 11px; }
   .flow-message p { font-size: 12px; }
   .flow-results { grid-template-columns: 1fr; gap: 8px; }
