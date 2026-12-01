@@ -62,6 +62,7 @@ export function SiteHeader({ isAboutPage = false }) {
         >
           <a href={`${home}#agentes`} onClick={closeNavigation}>Agentes</a>
           <a href={`${home}#aplicacoes`} onClick={closeNavigation}>Aplicações</a>
+          <a href={`${home}#cases`} onClick={closeNavigation}>Cases</a>
           <a href={`${home}#perguntas`} onClick={closeNavigation}>Perguntas</a>
           <a
             href={`${basePath}/quem-somos/`}

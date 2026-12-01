@@ -283,6 +283,41 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section cases-section" id="cases" aria-labelledby="cases-title">
+          <div className="container">
+            <h2 id="cases-title">Cases em operação</h2>
+            <div className="cases-grid">
+              <article className="case-card" aria-labelledby="kanban-force-title">
+                <p className="eyebrow">Escritório de advocacia</p>
+                <h3 id="kanban-force-title">Kanban Force</h3>
+                <p>
+                  O Kanban Force é um produto de gestão jurídica aplicado à rotina de um escritório
+                  de advocacia. Ele reúne processos e prazos e organiza as tarefas em um quadro
+                  Kanban, com responsáveis e datas visíveis para a equipe.
+                </p>
+                <ol className="case-workflow" aria-label="Fluxo no escritório">
+                  <li>Publicação recebida</li>
+                  <li>Triagem</li>
+                  <li>Tarefa com responsável e data</li>
+                </ol>
+                <p>
+                  A equipe acompanha a execução no quadro e usa a agenda para ver os próximos vencimentos.
+                </p>
+              </article>
+
+              <article className="case-card" aria-labelledby="commercial-case-title">
+                <p className="eyebrow">Vendas e comercial</p>
+                <h3 id="commercial-case-title">Time comercial 100% agêntico</h3>
+                <p>
+                  Uma empresa já opera com um time de vendas formado por agentes de IA. Os agentes
+                  trabalham em conjunto para conduzir a rotina comercial.
+                </p>
+                <a className="text-link" href="#agentes">Veja um exemplo de colaboração entre agentes <span aria-hidden="true">→</span></a>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section className="section method-section" id="metodo" aria-labelledby="method-title">
           <div className="container">
             <h2 id="method-title">Como criamos seu agente de IA</h2>
